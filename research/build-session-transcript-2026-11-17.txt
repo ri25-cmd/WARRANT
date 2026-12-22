@@ -1,0 +1,1388 @@
+0:00 Hello, hello, hello. What's going on,
+0:01 everyone? Hello.
+0:03 Good morning, [clears throat] good
+0:04 evening, good night. I'm happy to be
+0:05 here with you all. You could Your We
+0:07 literally have folks from all over the
+0:08 world hanging out with us. You could
+0:09 have been anywhere. You decided to hang
+0:11 out with us. I take that very seriously,
+0:13 and hopefully we make this really
+0:14 valuable for you. So I'm going to go
+0:16 ahead and share some of my screen, and
+0:18 we're going to kind of jump into this a
+0:19 little bit.
+0:23 All right.
+0:25 So maximize this here. Perfect. Um
+0:29 cool. So
+0:30 uh quick disclaimer. The content
+0:31 described herein is intended to outline
+0:33 our general product direction for
+0:34 informational purposes only. It is not a
+0:36 commitment to deliver any material code
+0:37 or functionality and should not be
+0:39 relied upon in making purchase
+0:40 decisions. The development release and
+0:42 timing of any features or functionality
+0:43 described herein remain at the sole
+0:45 discretion of Atlassian and are subject
+0:47 to change.
+0:48 Perfect. So I am going to kind of jump
+0:51 into this. I know we have a lot of
+0:53 questions on what is Forge, how can we
+0:55 utilize it, things to do. I want to give
+0:57 you all a bunch of ideas. I want to
+0:59 really expand the way that you think
+1:01 about this and how you can implement it.
+1:02 So we're going to kind of jump into this
+1:04 a little. Where's my
+1:07 There we go. So uh for those that aren't
+1:09 familiar with who I am, my name is Danny
+1:10 Thompson. I'm a senior developer
+1:12 advocate here at Atlassian. I work in
+1:14 the ecosystem teams. Um we have a lot of
+1:16 amazing tools, and honestly Forge is one
+1:18 of them that I'm very near and dear to.
+1:20 I'm also very deep in the AI side of
+1:22 things, and we're going to be covering a
+1:23 little bit of that today as well.
+1:25 Uh and we got a lot that we're going to
+1:26 kind of go over. So uh if you're not
+1:29 familiar with me, you can follow me
+1:30 pretty much anywhere on social media.
+1:31 I'm D Thompson Dev on Twitter and pretty
+1:34 much anywhere on the internet, pretty
+1:35 easy to find. I am also very active on
+1:37 LinkedIn, so easy to connect with there
+1:38 as well. Prior to tech, I actually fried
+1:41 chicken in gas stations for a little
+1:43 over a decade of my life, learning how
+1:44 to code literally changed the entire
+1:46 trajectory of everything that I could
+1:47 do. I've now spoken at well over 200
+1:49 conferences and meetups, organizations,
+1:52 companies. Actually it's almost 300 now,
+1:54 funny enough. It's very, very close.
+1:56 Uh I've been on tons of interviews, and
+1:58 I am very passionate about technical
+2:00 how humans consume information, and then
+2:02 translate that into things. And so,
+2:04 hopefully, we do very good justice to
+2:06 this today.
+2:07 So, let's answer the big question. What
+2:10 is Forge? I know a lot of people ask
+2:12 this question. The way that I like to
+2:13 describe this is for those that are
+2:16 developers,
+2:18 Forge is JavaScript with Atlassian's
+2:20 flavoring on top, right? Haven't you
+2:22 used a tool somewhere in some way,
+2:24 shape, or form where they've built it
+2:25 for the masses and you may have your
+2:29 business needs or your own personal
+2:30 needs where it's like, ah, if I had this
+2:32 little tweak, this would be perfect for
+2:33 me. Well, Forge gives you the ability to
+2:37 actually create that thing for that
+2:39 ability or that requirement that you
+2:41 have. I'm very big on problem solving. I
+2:43 love solving problems and delivering
+2:44 solutions that actually make a
+2:46 difference in my life and especially the
+2:49 teams that I'm working with.
+2:50 If a company is building something for
+2:52 the masses, they can't think of every
+2:53 individual business need. Maybe I need
+2:55 something very individualized for my
+2:57 team. Forge gives me that ability to do
+2:59 that. For non-developers, it is code,
+3:02 essentially, that um one of the best
+3:04 things for you in this regard is Claude,
+3:07 ChatGPT, etc. They're all trained on
+3:10 Forge best practices. So, you can
+3:12 literally leverage AI in the way that
+3:13 you need to and build the applications
+3:16 that you need out of it. You can use
+3:17 Studio for that as well. And so, there's
+3:20 tons of ways to build what you need out
+3:22 of it. Now, here's the best part. If you
+3:24 build a high-quality application, you
+3:25 put some time and effort into it and you
+3:27 build something and you're like, hey,
+3:28 this is really great for my company, you
+3:30 can keep it private for y'all, right? Or
+3:32 you could take it a step further and
+3:33 say, hey, you know, I really like this.
+3:35 Well, there's a Atlassian marketplace.
+3:37 Over 300,000 customers are on there
+3:39 regularly where you can go ahead and
+3:40 create an application that other people
+3:42 can leverage, utilize, and kind of
+3:44 venture into. So, there's tons of
+3:46 possibilities where you can take this,
+3:47 right? So, I want to jump into this a
+3:49 little bit. And so, I'm going to
+3:50 showcase with you
+3:53 several applications. One application in
+3:55 particular I literally created one hour
+3:58 before this call. And uh the best part
+4:01 about that in particular is we're going
+4:02 to see it right now. So I created what's
+4:04 called a
+4:07 what do you call it? The right here. It
+4:09 is the work item cost calculator. And so
+4:12 I can go ahead and add this to any
+4:14 ticket that I want and it starts loading
+4:15 up and it allows me to start tracking
+4:18 expenses. So I think about this in
+4:21 several lenses. What if I worked on the
+4:23 IT part of a company where we send
+4:25 laptops to our employees, where we send
+4:26 material to our employees, where we send
+4:28 keyboards to our employees, right? I
+4:30 would want to know what that is
+4:32 theoretically costing. So if this work
+4:34 ticket was something along the lines of
+4:36 hey send laptop to Adam, I could say
+4:38 sent Adam a laptop
+4:42 and let's say the laptop is valued at
+4:43 $1,200 American. So I can go ahead and
+4:46 add that expense and right there it's
+4:49 built there. Now mind you I built this
+4:51 in one hour, right? And I'll go over the
+4:53 prompts that I used to do this. It was
+4:55 actually really just two prompts in
+4:56 total and with a little bit of
+4:57 refinement we can go ahead and look at
+4:59 that. But now you can see
+5:01 I'm [clears throat] using
+5:05 sorry. I'm
+5:07 I'm using a
+5:10 forge storage here for this. I'm using
+5:12 key value storage, KVS to store all this
+5:14 and kind of get it in there. And
+5:17 I can add more expenses here if I wanted
+5:19 to
+5:20 $54 let's say theoretically and kind of
+5:23 just have it there. We can delete it,
+5:25 all that other good stuff. And now it's
+5:26 stuck with the ticket. So as it goes
+5:28 through the stages or if I ever need to
+5:29 go through historically you can go ahead
+5:31 and check that out there. Now let's take
+5:33 this up a notch, all right? And I'm
+5:35 going to kind of go into
+5:37 this space and we will see an
+5:39 application that I created. Now this app
+5:42 is what I call the meeting pipeline,
+5:43 right? One of the big things with the
+5:45 meeting pipeline is
+5:47 we everyone has been in meetings
+5:49 especially like this one here where
+5:51 maybe you're using Loom or Zoom or
+5:53 whatever tool that you end up using in
+5:54 your organization, you get a transcript
+5:56 out of it. Well when that transcript or
+5:58 that meeting is done often times
+6:01 like you'll talk about a lot of
+6:02 meaningful work in that call, but once
+6:04 that call is over with,
+6:06 you end up
+6:08 not doing some of that work. So, I had
+6:10 the idea was what if I had a transcript
+6:13 for a meeting and in this transcript I
+6:15 could run a pipeline and as I run this
+6:17 pipeline, it will go ahead and queue, it
+6:20 will create the Jira tickets that are
+6:21 associated with the Oh, this is the
+6:23 wrong one.
+6:25 That was the one for the demo.
+6:27 There we go and we can run this and as
+6:30 we go through, it will create all the
+6:32 Jira tickets that are necessary from the
+6:35 work that it finds because it's using
+6:36 Forge LLMs to parse through everything.
+6:40 It creates the Jira tickets that are
+6:41 associated with everything that we need
+6:43 and the tickets are now there for it. We
+6:45 can click on that hyperlink and we now
+6:47 see the brand new ticket that it just
+6:48 created from that meeting transcript,
+6:50 which is awesome, right? And the way
+6:52 that I look at this is we're basically
+6:54 creating something that can solve the
+6:56 missing work that we lose through
+6:57 meetings. Now, here's one big caveat.
+7:00 Out of everything that you have from um
+7:02 Code guys,
+7:04 you will not really be charged for
+7:06 anything unless you just have an insane
+7:08 level of compute, which I don't think
+7:09 most people are going to even get
+7:10 through in a hackathon capacity, but
+7:12 Forge LLMs is not one thing that is
+7:14 included with that. So, this would be
+7:17 something that I wouldn't necessarily
+7:18 advise unless you add a credit card to
+7:20 the billing for you to then pay for
+7:22 Forge LLM credits. Otherwise, um this is
+7:25 like Or you could just build this
+7:27 without the Forge LLM aspect and then
+7:29 you're going to be well within your um
+7:32 private space that you're you've been
+7:33 allocated.
+7:34 Now, the last one This is one of my
+7:36 favorite demos to always showcase.
+7:40 I love this demo. Um I built this for
+7:43 myself. I have I'm very big on voice. To
+7:46 be honest, I don't really type much
+7:48 these days. I'm very big on using um
+7:51 voice
+7:52 just in general. I I use voice instead
+7:54 of keyboards most of the time now and
+7:55 things like that,
+7:56 but
+7:58 I
+8:00 like driving places like everybody else.
+8:02 I'll sometimes be stuck in traffic and I
+8:04 have these great ideas that I sometimes
+8:06 will lose because I thought about in the
+8:08 car, and next thing you know, boom, when
+8:11 I get to work, somebody says something
+8:13 to me. I end up in many conversations.
+8:14 The idea escapes me. So I was like, what
+8:16 if I could just send an idea to myself?
+8:20 Make sure I submit the
+8:22 talk that I'm giving at Code Guys, and
+8:24 from there we will go ahead and make
+8:26 sure that the attendees can follow the
+8:28 workshop.
+8:30 So I send a voice message to myself
+8:32 through WhatsApp.
+8:33 WhatsApp will then capture this, and
+8:36 we're going to go over the architecture
+8:37 of this in a moment.
+8:38 I got the confirmation message that is
+8:40 now creating the ticket for me. I could
+8:42 now go to my dashboard.
+8:44 Oh, sorry.
+8:48 Whoops.
+8:49 All right, I will scroll down.
+8:56 And here we go.
+8:58 Now I didn't get Code Guys correctly, so
+8:59 we need to go ahead and fix that real
+9:01 fast.
+9:05 And there we go. And so the Code Guys
+9:07 event is now the Code Guys event.
+9:11 And just like that, it created this
+9:13 entire ticket. Now if I wanted to add
+9:15 some context, I could theoretically do
+9:17 that. Um I could add like maybe a
+9:19 context stock or something along those
+9:20 lines. But what if I wanted to do
+9:22 something one extra step forward? Now I
+9:25 could take this to this column here that
+9:27 says approved for agent, right? What
+9:30 does that mean? I'm very big on human in
+9:32 the loop, not human near the loop,
+9:34 meaning I architect and construct the
+9:35 places where a human should interact.
+9:38 That way it's never missed. And then I
+9:40 could just slide this over to agent
+9:41 work. Once I do that and I open this
+9:44 ticket, we're going to see one new thing
+9:45 that pops up here. Copilot is now
+9:47 automatically working on this ticket. So
+9:50 if I had this task associated with the
+9:53 repo that I've attached it to, it will
+9:54 start working on this.
+9:57 Now obviously this to me is like where I
+9:59 start thinking about Forge. Forge isn't
+10:02 just JavaScript to create an
+10:03 application. It's an enablement body
+10:06 where you can start having more
+10:08 functionality, more ways to do things,
+10:10 ways to enable yourself with workflows.
+10:12 It's and as you can see through the
+10:14 three apps we progressively got larger,
+10:16 I want you to think about what am I
+10:18 enabling through these workflows? How
+10:19 can I get this further? So now if I'm
+10:21 working on a team, um we can go ahead
+10:24 and like start getting some of that
+10:25 done. So let me now go back here.
+10:27 There's even one extra step that I'm
+10:29 like a huge fan of um that like maybe
+10:31 I'll show if we have a little bit of
+10:33 time at the end of this. But I want to
+10:35 go through what this architecture looked
+10:37 like for for example that meeting
+10:38 pipeline.
+10:41 So the way that I think about this is we
+10:42 have our meeting transcript that we
+10:44 input. We then are using custom UI. So
+10:47 in uh Forge you have several UI options.
+10:50 One is custom UI where you're using CSS
+10:52 and other things to like customize it or
+10:55 you can just use the UI kit that comes
+10:57 with Forge and just leverage that the
+10:59 same way that you'd leverage let's say
+11:01 um any other like UI library tool,
+11:04 right? Um we have invoked some meeting
+11:06 happening here and from there we send it
+11:07 to our key value store in our queue then
+11:10 we get a job ID that we click return
+11:11 with. We then go to parsing the
+11:14 transcript. Do we want to parse the
+11:16 transcript? If the answer to that is no
+11:17 that means the work is already split for
+11:18 us. We feel satisfied with it and we can
+11:20 kind of just go to the next stage. If
+11:21 the answer to that is yes I'm leveraging
+11:23 Forge LLMs using Claude to go through
+11:25 the transcript to find the things that
+11:26 are necessary for work.
+11:28 From there we take the Jira tickets and
+11:30 we use Azap because
+11:32 in Forge you have a way to use as user
+11:35 which means if someone instituted or
+11:37 initiated or triggered something to
+11:39 happen we would capture that user and
+11:41 use that or we can use Azap which means
+11:43 anyone as within the application could
+11:45 trigger something. Um we will then
+11:47 toggle
+11:48 whether we create a Confluence doc. So
+11:50 if you remember there was a checkbox in
+11:51 the application. If we toggle it to no
+11:54 we just skip the step. If we toggle it
+11:55 to yes we create a Confluence page using
+11:58 request Confluence and Azap just job
+12:01 same way that you'd use a JavaScript
+12:03 function essentially.
+12:04 And then we would assign the Jira ticket
+12:06 to an assignable agent in Jira to kick
+12:08 things off
+12:09 and go from there. And then of course
+12:10 Rovo agents will do the research that we
+12:12 want through teamwork graph.
+12:14 Now, the pipeline, the voice message
+12:16 through uh WhatsApp, this is the
+12:18 architecture for this one.
+12:20 So we're using WhatsApp. WhatsApp is
+12:21 going to Jira
+12:23 Twilio and Gemini, which is using
+12:25 real-time speech from text to Forge um
+12:27 and Rovo. So I send this voice message
+12:29 to WhatsApp. It then goes through
+12:31 Twilio. Twilio is then caught by a Forge
+12:35 web trigger, uh which is handle SMS
+12:37 webhook.
+12:38 We then verify the Twilio signature, and
+12:40 I'm going to show you the code so that
+12:41 way you can kind of get an idea of
+12:42 what's happening. And then we look at
+12:44 this voice note. Is it a voice note or
+12:46 is it a text message? If it's a voice
+12:48 note, I want to download that audio from
+12:50 Twilio CDN.
+12:52 Then I want to transcribe the audio
+12:53 message with Gemini real-time speech.
+12:56 And then we will go to this Forge async
+12:58 queue. If it's just text, go to the
+13:00 Forge async queue. Now, an async queue,
+13:03 what's happening here is it's allowing
+13:05 our user cuz obviously we don't want
+13:07 them to wait for a long period of time
+13:08 to know that the message was actually
+13:09 received. So we very quickly send them a
+13:12 message back saying, hey, got it. We're
+13:14 going to start creating this ticket. So
+13:16 we send that confirmation via Twilio,
+13:17 which then texts the message uh the
+13:19 person back. Then from there in an async
+13:22 manner, we are going ahead and creating
+13:24 a Jira ticket with our unformatted
+13:26 version of the transcript.
+13:28 Then we are using a Jira automation
+13:30 which triggers our Rovo agent. Our agent
+13:34 reads the transcript and turns it into
+13:35 JSON. And from JSON, it is looking at
+13:38 all the elements that we've transcribed
+13:40 to then basically set it up the way that
+13:42 a product manager would. It then
+13:44 enriches the ticket passing all the
+13:46 information back. Now, I know I just
+13:48 kind of speed run that a little bit, so
+13:50 I'm going to go ahead and bring this
+13:52 back just to show so that way like it
+13:53 makes a little bit of sense. But if we
+13:55 go back, where is this one for example?
+13:59 If I go back here, I can click on the
+14:00 history, right?
+14:02 And as I look at the history, you can
+14:04 see
+14:06 this was the raw message that came
+14:09 through uh
+14:10 AI and Twilio, right? The raw
+14:13 transcript. Make sure I submit the talk
+14:14 that I'm giving the code guys, and from
+14:16 there we'll go ahead and make sure that
+14:17 the attendees can follow the workshop.
+14:19 Then it starts looking at the
+14:21 background, acceptance criteria, all the
+14:22 standards that we have, and then from
+14:24 there it then changes everything and
+14:26 puts it formatted the way that we now
+14:27 see it here, right? That standard is
+14:30 what we're looking at.
+14:33 Perfect. So let's kind of go through the
+14:35 code a little bit to give you an overall
+14:36 view on idea. So my app, I have a
+14:40 index.js and a twilio.js file, etc. Now
+14:43 my app verified the Twilio signature
+14:45 here, right?
+14:47 As I'm verifying the Twilio signature, I
+14:48 want to make sure, hey, this actually
+14:50 went through, this was received, etc.
+14:53 From there I'm actually taking the H Mac
+14:54 Shaw one verification in my twilio.js
+14:56 file, and from here we're confirming
+14:59 that everything is essentially there
+15:00 that we need.
+15:02 Voice note detection is key here. We're
+15:03 detecting whether it's a voice note or a
+15:05 text note because obviously through the
+15:06 architecture we had uh one level uh
+15:10 where we said, hey,
+15:11 um is it a voice note or is it a text
+15:13 note? So we need to be able to set up
+15:15 the next action based on what that
+15:17 answer is.
+15:18 Uh whoops.
+15:20 And so Gemini transcribed the voice
+15:21 message. It's less than 100 lines of
+15:23 code to create the entire transcript, so
+15:25 super easy to kind of get in there.
+15:28 Uh
+15:29 so from here Ford's then did the keyword
+15:31 classification. It used the first
+15:33 sentence as the summary uh originally,
+15:35 so it takes that very first sentence and
+15:37 passes it through, right?
+15:39 Uh then we push it to the async queue.
+15:40 So if you remember in the architecture,
+15:42 we want to send that message uh via the
+15:45 async queue to um the user so that way
+15:47 they know right away like, hey, you you
+15:49 don't have to wait. And then the through
+15:51 that rest of the architecture in the
+15:52 process um we're having the rest of the
+15:54 actions take uh place. So the user isn't
+15:57 delayed in what's happening next, but
+16:00 we're basically saying like if we reach
+16:01 the async queue, we know the rest is
+16:03 either going to work or we can have the
+16:04 logs necessary to make it work.
+16:07 All right, created the ticket via the
+16:08 Jira rest API, so we're using a queue
+16:10 consumer entry via that way. So we're
+16:12 making sure we um highlight all the
+16:14 values that we need to send through.
+16:15 Whoops.
+16:17 And then of course I already went what
+16:18 that automation for Mirova AI ends up
+16:20 switching around.
+16:25 Yeah. Uh so here's the Jira API call,
+16:27 just a basic API call in JavaScript. As
+16:29 you can see, there's a try uh try-catch
+16:31 scenario there, so that way if things
+16:32 don't work optimistically, we can go
+16:34 ahead and catch that.
+16:35 Um and then obviously we see what this
+16:37 looks like before the Rover automation
+16:39 takes effect and then after because we
+16:41 have our standard set the way that we
+16:43 need to, we're able to kind of get that
+16:44 out of there.
+16:46 And of course, this is what the history
+16:47 looks like. Now, I'm big on historical
+16:49 context and version control. So there
+16:51 are ways that you could actually like
+16:53 manipulate and erase this. I wouldn't
+16:54 want that. I'd want to know the original
+16:56 context because if something goes wrong
+16:58 down the pipeline, I'd always be able to
+16:59 look at the original voice message sent.
+17:01 Maybe something misunderstood something
+17:03 semantically. For example, in the ticket
+17:05 that I said code geist, obviously this
+17:07 is not like uh a normal word that AI
+17:09 probably hears very very frequently. So
+17:11 it was like, hey, maybe he meant code
+17:12 guys and altered it via that because of
+17:14 obviously voice-to-text transcription,
+17:16 right? So this allows me to catch those
+17:18 things.
+17:19 Perfect. So I know I went through a lot
+17:21 of this and I wanted to make sure we did
+17:24 some really cool things. And so now I'm
+17:25 going to now show how I made the very
+17:28 first app
+17:29 uh that I showcased.
+17:31 And so the very first app of that Jira
+17:33 cost calculator, I'm using cursor for
+17:35 all this. So we'll go ahead and
+17:36 highlight this here. We'll maximize this
+17:39 for you here.
+17:40 We'll hide all that that Yeah. Perfect.
+17:44 This is the exact prompt that I use.
+17:46 Now, I want you to think about some
+17:47 things. I'm again very big into AI. Um I
+17:51 mean I wrote a a literal book on it, The
+17:53 Developer's Guide to AI. Uh so my
+17:55 prompts are very I I like putting a lot
+17:57 of structure around them. Again, I also
+17:59 do voice-to-text. So for me, speaking
+18:01 and typing into my keyboard two
+18:03 different things, as I talk, I'm able to
+18:05 get way more out of it as compared to
+18:07 typing because obviously you can speak I
+18:08 speak a million miles a minute. So uh
+18:10 it's really easy for me to get a lot out
+18:12 of it.
+18:13 But here is the thing. So you're acting
+18:15 as a senior Forge uh Atlassian Forge
+18:17 engineer. Here's the objective, build
+18:19 and verify a working Jira work cost
+18:21 calculator inside a Jira issue panel
+18:23 using modern Forge UI kit. The user
+18:25 should be able to open the panel, see
+18:27 its key summary and original time
+18:28 estimates and an hourly cost rate
+18:30 initially maybe $125. This was main
+18:33 mainly for the test for me to iterate
+18:35 through the things. See the estimated
+18:36 cost calculator automatically, override
+18:38 the hours manually when needed, reset
+18:40 the hours to the original Jira and then
+18:42 engineering requirements. So we have our
+18:43 discover, we have our implement, we have
+18:45 our verification. I'm very big on
+18:47 verifying what went through and then we
+18:49 actually report. I want not just a
+18:51 summary report, but I want to understand
+18:53 what decisions were made, if we deviated
+18:55 from my instructions, why, things like
+18:57 that. And then of course execution rules
+18:59 and then lastly success criteria because
+19:02 uh I'm a very big believer in your AI
+19:04 doing things and having it at a level
+19:07 that is
+19:08 ready for human consumption. And so if
+19:10 it can't match what my initial reaction
+19:12 to successful criteria would be,
+19:14 it shouldn't be showing it to me. So by
+19:16 having the standard here, I'm able to
+19:18 verify that. And so now you can see I
+19:20 mean it worked quite a bit on this. We
+19:22 ended up giving the environment. One key
+19:24 thing that I want to emphasize that is a
+19:27 it didn't come intuitively to me right
+19:29 away.
+19:30 With Forge and just building apps using
+19:34 Forge in general, you have the Forge
+19:35 CLI, right?
+19:37 With the Forge CLI, you have to deploy
+19:39 and then install your applications, but
+19:42 you don't always have to install. We'll
+19:43 cover that in a minute, but
+19:45 generally speaking, the way that I
+19:47 explain this people is you have your
+19:48 code on your local machine. By deploying
+19:50 it, you're not putting it into the
+19:52 Atlassian ecosystem and by installing
+19:53 it, you're installing it into the
+19:55 instance. So it's that chain reaction
+19:57 that you need to take place. Okay, so as
+20:00 you can see it ran through a lot and one
+20:01 of the cool things is um I use the
+20:03 Atlassian MCP. And so by using the MCP
+20:06 MCP MCP sounds like something the doctor
+20:09 said like Danny you got MCP. I was like
+20:10 what do you mean? Hold hold on MCP.
+20:14 Uh but yeah I'm a big fan of the MCP
+20:16 just in general. Uh you should leverage
+20:18 the MCP. It's actually really good and
+20:20 you can get so so done with it. Uh prime
+20:22 example I'll show you like a little neat
+20:23 trick in a second if you have Loom, uh,
+20:25 one of my favorite tools around to kind
+20:27 of do some things with. But you can see
+20:29 it's navigating a lot. It's going
+20:30 through a lot. Um, I'm going to kind of
+20:32 go here and then uh,
+20:34 da da da. And I gave it a visual example
+20:36 that I mocked up of like what I would
+20:38 like to see with this.
+20:39 Um,
+20:42 Okay. So uh,
+20:44 I gave it like a visual example of what
+20:45 I wanted to see, which is pretty much
+20:46 the visual example that we have there
+20:48 that I mocked up. And then um, I said
+20:50 now that the tests are successful, let's
+20:52 remove the labor part because it looks
+20:54 strange in Jira to have a labor part
+20:56 instead of just having an item on my
+20:57 list. And it did that and everything was
+20:59 successful. That's it. To get that
+21:04 I mean, for the lack of like a more
+21:05 sophisticated application, to get what I
+21:08 needed solved in an hour in live in my
+21:11 like Teams Jira instance where we can
+21:14 start tracking things cuz we fly a lot.
+21:16 We're constantly flying everywhere. Um,
+21:18 it's like a great tool for us, right?
+21:19 And so uh,
+21:21 that solves a problem that we have.
+21:23 Maybe there's a problem that you have.
+21:24 And now of course, that's the ultimate
+21:26 goal of code, guys. How do we deliver
+21:27 real solutions for real problems that
+21:29 can make a difference? And right here,
+21:31 this is one way to do that. This is a
+21:32 problem that I'm solving. I think a lot
+21:34 of people think that they have to just
+21:35 come up with an idea that the world's
+21:37 never thought of before, where my
+21:39 thought process is I don't need to be
+21:40 the first one to ever think about
+21:41 something. I just need my version of it.
+21:44 My version might be exactly what's
+21:45 needed for me, for my team, for the
+21:47 people around me. Or the other thing,
+21:50 maybe it's the thing that starts a
+21:51 conversation that gets everybody
+21:52 involved and we end up building
+21:54 something even greater. I can't even
+21:55 begin to tell you
+21:57 how many times I've built something, a
+21:59 co-team member has saw it and was like,
+22:01 we should totally hack away on this.
+22:02 Let's geek out together for a couple
+22:03 hours. And we end up building something
+22:05 even better because of it. That's how I
+22:07 end up learning so much from others. I I
+22:09 get to work with some phenomenal
+22:11 engineers and this has probably been one
+22:13 of the best ways that I've ever learned
+22:15 better practices, better ideas, be
+22:17 exposed to new technologies or even new
+22:19 thought process because
+22:21 everyone's not going to think the way
+22:22 that you think. They're not going to see
+22:23 things the way that you see it. So by
+22:25 bringing that into the conversation, we
+22:27 end up getting better conversations out
+22:28 of it. And so, I really like this. It
+22:31 solves a lot that we need. And there's
+22:33 tons of ways that you can leverage it
+22:34 and utilize it, too. So, now I'm going
+22:36 to show you one extra cool thing.
+22:38 [clears throat] This is one of my
+22:39 favorite things to do here. And I'm
+22:41 going to bring this menu back. So, if
+22:43 you have Loom and you everyone should
+22:45 theoretically have Loom,
+22:47 let's go back to this meeting pipeline
+22:48 one, right? So, I'm going to go ahead
+22:50 and refresh this instance and we'll go
+22:52 to the meeting pipeline, right? And so,
+22:54 [clears throat]
+22:55 I will now load up Loom.
+23:00 Where's it at?
+23:03 I can't see it.
+23:06 There it is.
+23:08 So,
+23:09 in Loom, as you can see right here,
+23:11 there's the record button, but right
+23:12 next to it, there's this button that's
+23:13 called record for agent. One of my
+23:15 favorite buttons around, right? And this
+23:17 one is a really cool button for a lot of
+23:19 reasons. And so, you can use this to
+23:23 essentially record whatever you're
+23:24 seeing on the screen. And
+23:28 I'm going to do that right now.
+23:33 This is the meeting pipeline application
+23:35 that I created. One of the issues with
+23:36 this right now is this
+23:39 also write a plan to record to
+23:41 Confluence is toggled on by default.
+23:43 That shouldn't be the case. We should
+23:44 not have it toggled on at all. It should
+23:46 be an optional thing that we toggle on.
+23:47 Also, we only have one load trans sample
+23:49 transcript button. It should be more
+23:51 than one. Outside of that, we're limited
+23:53 at to the number of attendees to four
+23:55 where it should be able to add six if I
+23:57 wanted to. We have these bugs right now
+23:59 that we need to fix. Let's go ahead and
+24:00 fix them.
+24:02 And just like that, I'm opening the
+24:04 agent prompt. I'm opening this.
+24:07 And one of the cool things here that you
+24:09 can see is it's generating the key
+24:12 frames. It's doing just a moment. You'll
+24:14 see this in real time.
+24:19 It's processing. Really short video,
+24:21 right?
+24:33 >> And actually, I could do
+24:35 this.
+24:38 While that works on that
+24:41 here.
+24:44 So this perfect.
+24:48 So this now shows everything in this
+24:50 video. It shows the exact issues, etc.
+24:53 So I could actually take this entire
+24:57 prompt and send it to one of my agents
+24:58 or I could just copy it as a prompt.
+25:00 I could now go to ChatGPT
+25:03 and through ChatGPT I could then say um
+25:07 let me paste that prompt. You can see
+25:08 the prompt that it created for the agent
+25:10 itself and then I could say something
+25:12 along the lines of
+25:14 I have several issues uh that I mapped
+25:17 out for the meeting pipeline
+25:18 applications. Let's use the Atlassian
+25:19 MCP to create the Jira tickets
+25:22 associated with this. It will be several
+25:24 Jira tickets.
+25:25 And I can add the plugin here for
+25:27 Atlassian's MCP and we send it through
+25:29 and not only is it communicating back
+25:32 and forth
+25:33 which I'm a big fan of, but it's it just
+25:37 by reading the prompt it distinguished
+25:38 that we need to create three Jira
+25:39 tickets on its own
+25:41 with the acceptance criteria, loom
+25:42 references, etc.
+25:43 And one of my favorite things is and
+25:45 I'll show you this cuz I did this demo
+25:46 recently.
+25:49 Where's the other tab?
+25:51 Oh, here it is.
+25:52 Whoops.
+25:53 You can see this board and tickets 149,
+25:57 150
+26:00 here.
+26:01 This right here is one from the previous
+26:03 instance, right? So not only does it
+26:05 create the ticket, it adds in the
+26:06 screenshot, it adds in the loom
+26:08 recording in the actual video area. It
+26:10 adds all that in for you. So now we have
+26:12 the right context. And again, going back
+26:14 to the area of where we engineer where
+26:16 the human is
+26:17 by engineering those positions, I'm able
+26:20 to say like, oh, I need this context doc
+26:22 here that I want to add into it. I'm
+26:23 going to go ahead and use Robo real fast
+26:25 to find the context doc that I need and
+26:27 add it in here to make sure we have the
+26:28 right information. Now once I feel good
+26:30 about this, I could either hand it to an
+26:32 agent, Cursor Cloud agents, co-pilot,
+26:35 etc. Or I could do a different thing and
+26:37 hand it to one of the human team members
+26:39 that says, hey, we're going to do this.
+26:41 Now at the end of a sprint, I can see
+26:42 all the story points that a agent took
+26:44 care of and all the story points that
+26:45 humans took care of and how they worked
+26:47 together side by side. So it's like an
+26:48 easy way and a great way for me to track
+26:51 which work is going where. But
+26:53 especially as I have all these ideas
+26:54 that I can send from my phone, maybe
+26:56 it's a small idea, a visual change,
+26:58 something along those lines that's easy
+26:59 to hand off to Cursor co-pilot, I'll do
+27:01 so. And then the more complex ones, I'll
+27:03 save for human engineers cuz at the end
+27:05 of the day,
+27:07 maybe some software teams don't want to
+27:08 get bothered with changing the UI of a
+27:10 button unless it's a massive change.
+27:11 Maybe there's a subtle change where a
+27:13 character is off or something. That's an
+27:14 easy thing that we can hand off to
+27:15 co-pilot or Cursor and just keep the
+27:17 engineers on the deep thought tasks that
+27:19 go really really far. I know we've
+27:21 covered a lot in a short period of time
+27:22 and I really think this should give you
+27:24 an way to start thinking about these
+27:26 ideas even further. Let me know if you
+27:28 have questions. Happy to answer as many
+27:29 as I can, but I want to hand it off to
+27:31 Adam for a bit before we get into the
+27:32 section next.
+27:36 >> Awesome.
+27:37 All right, thank you Danny. Uh
+27:39 yeah, before we get into the Q&A, I just
+27:41 want to
+27:42 uh shout out to sort of what we're going
+27:43 to be looking for
+27:45 uh from the judges side this year. So
+27:47 I'm
+27:48 I'm Adam, group product manager for
+27:50 Forge of I think this is my fifth Code
+27:52 Guys, so
+27:53 I've uh looked at hundreds of Code Guy
+27:55 steps before.
+27:57 Um I think this year with the rise of
+27:59 vibe coding, we're going to definitely
+28:00 see
+28:01 uh more apps than we've we've ever seen
+28:03 before.
+28:04 And so I think what I want folks to
+28:06 think about is
+28:08 how do you how does your app understand
+28:09 a real problem that a customer has on
+28:12 our platform uh and use the context from
+28:16 the products in our platform to to
+28:17 really dive into that problem problem,
+28:19 right? Cuz
+28:20 you know, that's one thing that that
+28:21 even Fable or
+28:23 um Astro can't do yet
+28:24 uh is is is sort of tell me tell me how
+28:26 to do that. So it's all uh
+28:28 I think going to be the way that you're
+28:29 going to differentiate yourself. So we
+28:31 have the three categories. We have
+28:32 software teams, business teams, uh, and
+28:34 specialized industries.
+28:36 Um, so really target one of those
+28:38 categories, uh, and go deep on it. You
+28:40 know, it may be for a particular persona
+28:42 or a particular type of team or, um,
+28:45 yeah, company of particular industry.
+28:48 But just make sure that you're really
+28:49 really crisp on that that side of it.
+28:51 Like we've we've moved well beyond as as
+28:54 Danny just showed, you know, we've moved
+28:55 well beyond just like summarize this
+28:57 Jira ticket for me or build a generic
+28:59 dashboard that I can look at my Jira
+29:01 work items.
+29:02 Uh, you know, apps of apps of years gone
+29:05 by that that have been successful. We're
+29:06 we're definitely moving beyond that.
+29:09 Uh, and
+29:10 again, just like Danny showed, think
+29:11 about how people's workflows are
+29:13 changing in the way of AI, right? And
+29:15 uh, with agents coming again and and
+29:17 we're really looking for those
+29:18 successful apps of the future and and
+29:20 sort of apps that can drive our
+29:22 marketplace forward.
+29:24 Um, so whether you're using the Robo
+29:25 agents, you know, you can actually
+29:26 connect in a completely remote agent and
+29:29 and have that available
+29:31 in Jira. You can expose the features of
+29:33 your app via the Atlassian MCP server so
+29:35 that people can actually interact with
+29:36 it from Claude Code or or Codex or
+29:39 whatever they're doing.
+29:40 Um, I think yeah, a good tip is if you
+29:42 look at our change log for for Forge and
+29:44 sort of see the the features that we've
+29:45 been shipping recently,
+29:47 um, that should give you some good clues
+29:49 as to where we think the platform is is
+29:50 hitting.
+29:52 Um,
+29:53 and yeah, final tip would be like we're
+29:55 really just looking for apps that are
+29:57 are going to be they're going to
+29:58 resonate with customers and they're
+29:59 going to be successful on the
+30:00 marketplace. So really get clear on that
+30:03 value. You know, we often get
+30:04 complaints, oh, you know, this app only
+30:06 won because it has a really good video,
+30:08 blah blah blah. Um, but that's a huge
+30:10 part of it. Like the go to market for
+30:12 your app is is a big part of it and like
+30:14 not just being technically sound.
+30:16 Um, but having that that, um, pitch, you
+30:19 know, really crisp and clear is is going
+30:21 to go a long way. As I said, I think
+30:23 we're going to we're going to get a lot
+30:23 of apps this year, so um, you really
+30:25 need to sort of help make yours stand
+30:27 out.
+30:28 Um, but yeah, happy to happy to sort of
+30:31 move on to to Q&A and take any other
+30:33 questions you might have.
+30:35 >> Awesome. Thank you, Adam, and thank you,
+30:37 Danny. So I'm going to just direct some
+30:38 of the Q&A over to the team to answer.
+30:42 So I've got one for you all.
+30:44 This is from Dar Sean. It says for the
+30:46 bonus prizes. Do preview modules like
+30:49 Robo MCP, Robo Skill, Teamwork Graph API
+30:53 qualify for bonus prizes? And since an
+30:55 app submitted to marketplace can't be
+30:57 shared via an install link, can we give
+31:00 judges a separate unlisted copy of the
+31:02 same app?
+31:05 >> Um
+31:07 yes. Yeah, I think that that would be
+31:08 fine. Yeah. I think as long as it's
+31:11 that is the the same app that's on on
+31:13 marketplace. I mean, if it's already
+31:14 listed on marketplace, we can also
+31:15 install it from from marketplace. You're
+31:17 allowed to use preview features in in
+31:20 marketplace apps. So we may not even
+31:22 need that
+31:23 extra link.
+31:25 >> Cool, cool. Okay. The next question
+31:27 comes from Code Warrior Geek.
+31:30 Code Warrior Geek asks two quick ones.
+31:32 How do Code Geist entrance get a Forge
+31:35 app allow listed for the Teamwork Graph
+31:37 API? And how long does it take? And is
+31:40 there a free Forge LLM credit allowance
+31:43 for entrance?
+31:45 Or do the app Forge slash LLM calls need
+31:48 a payment method? Might be good to go
+31:49 over that one with them.
+31:51 >> Yeah, sure.
+31:52 So good news on the Teamwork Graph API
+31:54 is that that recently moved to preview,
+31:56 so you don't need to to get allow listed
+31:58 [clears throat] for that anymore. So
+32:02 yeah, you can just go ahead, create your
+32:03 Forge app and and use the Teamwork Graph
+32:05 API straight away.
+32:08 And yeah, unfortunately on the the Forge
+32:09 LLM side, we we don't have free credits
+32:11 for for
+32:13 the LLMs this year, so you will need to
+32:14 to add
+32:15 billing option. And and one thing I'd
+32:17 encourage people to do is maybe put some
+32:19 limits in their app
+32:20 to just to make sure if you're sort of
+32:22 worried about costs. So we do send back
+32:24 the amount of tokens on every call, so
+32:27 you can put in a pretty simple sort of
+32:29 rate limit there
+32:30 if that's a concern.
+32:32 But yeah, we've sort of had had lots of
+32:33 feedback on that, so that might be
+32:34 something we need to to to to work out
+32:36 for next year.
+32:38 But unfortunately, yeah, the JIRA Home
+32:39 is still kind of a new feature and
+32:41 um yeah, we don't have we don't have
+32:43 free credits for that this year.
+32:45 >> Cool, good to know. Um, another smart
+32:47 question. Uh, is an entry eligible if
+32:50 its engine is the entrant's own open
+32:53 source package published before the
+32:54 hackathon and disclosed this prior work,
+32:57 but everything built on Forge is new?
+33:00 Um, yeah, there's another one.
+33:04 >> Yeah, I think the the general answer to
+33:06 that is is yes. Um, I mean I suspect
+33:08 lots of people will be using open source
+33:10 packages and and bringing those to
+33:11 Forge. I think there probably does need
+33:13 to be
+33:14 something sort of reasonably substantial
+33:16 that you've built. So like if you're
+33:18 just
+33:19 taking an open source thing and then
+33:20 putting it in a panel on a JIRA issue,
+33:22 um
+33:24 you know,
+33:25 it's that's not really sort of in the in
+33:27 the spirit of what we're looking for and
+33:28 and maybe even if it gets accepted it
+33:30 may not sort of be that successful I
+33:31 wouldn't think. So we really want to see
+33:33 how you've sort of adapted I think for
+33:35 the the Atlassian platform and Atlassian
+33:37 workflows, but um
+33:39 yeah, as far as sort of the rules go I
+33:40 think it would would would certainly be
+33:42 allowed and have to be judged.
+33:44 >> Hm, cool. Oh, here's a great question
+33:46 from Ben JB. I'm curious to hear about
+33:48 this too. Uh, hi, I'm a solo student
+33:51 from Copenhagen and I want to build my
+33:53 code geist app around a real team's
+33:55 problems. Where would you go to find
+33:58 JIRA or Confluence users who are willing
+34:00 to talk about their pain points?
+34:03 >> Uh, I think um
+34:06 there's there's probably a bunch of
+34:07 different places, but I think the one
+34:09 thing is um you know,
+34:11 we have a
+34:13 we have a uh a bug bug and feature
+34:15 tracker for for JIRA and Confluence that
+34:17 are now
+34:18 well 20 years old if you include the
+34:19 server product, but but more than 10
+34:21 years old for the cloud product.
+34:23 Uh, and you can certainly go there and
+34:25 see uh customers speak very openly about
+34:27 their pain points with the Atlassian
+34:28 products and and the features they want
+34:30 to see and and things like that. So
+34:32 um yeah, the the Atlassian community I
+34:35 would I would say would be a good place
+34:37 to start.
+34:38 Jenny, I don't know if you have any
+34:39 thoughts on that one.
+34:42 >> I was replying to another question in
+34:43 the chat. What was the the core
+34:45 question?
+34:46 >> Oh, yeah.
+34:47 >> I like the people
+34:48 >> Sorry.
+34:48 >> Yeah.
+34:48 >> ahead. Yeah.
+34:49 >> Okay. I'll just to paraphrase it. Where
+34:51 where could people go to sort of find
+34:52 out or interact with sort of customers
+34:54 and find out their pain points and and
+34:56 things like that.
+34:57 >> [snorts]
+34:58 >> Yeah. The Atlassian Community uh forum.
+35:01 There's a great community forum that um
+35:03 people post questions, have
+35:04 conversations, etc. But generally
+35:06 speaking,
+35:09 over 80% of Fortune 500 uses Atlassian
+35:12 products. Like talk to engineers,
+35:14 product managers, developers, um
+35:18 executives, or even people that are just
+35:20 um in other positions like customer
+35:22 service, they're all using some form of
+35:24 it. So have conversations with them and
+35:26 see what they're using and what they're
+35:28 experiencing. The other thing And this
+35:30 was a question I was just replying to
+35:31 now is like any tips for a beginner
+35:32 who's new to Atlassian products?
+35:34 Experiment, use it, try it out, see what
+35:37 you're like, oh, if I adjust this, this
+35:39 would work better for my own use cases.
+35:41 Perfect. Build that with your Forge app.
+35:42 That could be your Forge app right
+35:43 there. Like there's tons of things that
+35:45 you could do, uh but like nothing is
+35:47 going to teach you more than actually
+35:49 using the thing, trying it out, and
+35:50 experimenting a little bit to see where
+35:52 you can push the envelope or where maybe
+35:54 there's already solutions for that you
+35:56 haven't thought about and maybe your
+35:57 take is something different.
+36:00 >> Nice. Nice. Thank you for that, y'all.
+36:02 Um okay. Uh our next question comes from
+36:05 Miracle. Uh they ask when evaluating
+36:07 build quotes, build with context, ship
+36:09 with confidence, uh do judges weigh
+36:12 proactive workflow gates where teamwork
+36:15 graph context actively blocks or
+36:17 de-risks a release decision inside of
+36:19 Jira or Bitbucket more heavily than
+36:21 on-demand conversational retrieval? And
+36:24 what separates a true product experience
+36:27 from a strong technical proof of concept
+36:29 when judges test on a fresh sandbox? So
+36:31 that first part was a little tough to
+36:32 parse, but uh that second part, what
+36:34 separates a true product experience from
+36:36 a strong technical POC? Seems like a a
+36:38 good place to start at least.
+36:40 >> Yeah, I could take a crack at the first
+36:42 part as well. I think um
+36:45 I I don't know if there's sort of a
+36:48 whether we have a preference or a bias
+36:50 towards either, but I do I do think
+36:53 something that more seamlessly fits into
+36:55 the way that someone already works is is
+36:57 probably
+36:59 you know better on in general. And so I
+37:01 do think those sort of those gates that
+37:03 you sort of talked about
+37:05 are good because people don't really
+37:06 need to change anything about their
+37:08 habits or their workflow to take
+37:09 advantage of it. If it is something that
+37:12 people need to pull up a chat window and
+37:13 then you know choose the right agent to
+37:15 talk to and then chat to them you know
+37:17 over there, it's
+37:19 it's a lot harder to get to get
+37:20 adoption. You know we find that in our
+37:21 own in our own products as well.
+37:23 And so I do think
+37:25 as sort of seamlessly as you can get the
+37:28 the sort of AI and the the teamwork
+37:29 graph context into sort of the ways that
+37:31 people already work the the sort of
+37:33 better that is for adoption.
+37:35 Um
+37:36 and now I forgot the second part of the
+37:38 question. So remind me, Joe.
+37:40 >> Um the second part was what separates a
+37:43 strong submission from like what's just
+37:45 a technical proof of concept. So kind of
+37:47 what gives it more polish? What stands
+37:49 out in your eyes?
+37:51 >> Yeah, I think that it can be a tricky
+37:54 one when judging especially because yeah
+37:55 we do have you know we use the demo
+37:57 sites which aren't obviously real and
+37:58 and and there's there can be some really
+38:00 complicated entries where
+38:02 you know it is yeah sort of judging a
+38:04 release and it's bringing all this
+38:05 context from different apps and sources
+38:07 and and things like that. So I think
+38:09 um definitely that 's where the the
+38:11 video can can help and and really
+38:14 thinking about like
+38:15 what is that one thing that I'm going to
+38:16 show
+38:18 um
+38:19 you know that one sort of golden journey
+38:21 that
+38:21 um hits that like really
+38:24 resonant use case
+38:26 in the demo.
+38:28 And then when we're testing the app it's
+38:29 more like
+38:30 are we just verifying that that that
+38:32 what they showed in the video could be
+38:34 could be true and and you know as judges
+38:36 we need to use a little bit of
+38:36 imagination because we may not have all
+38:38 the right Slack channels connected and
+38:40 and Figma accounts and GitHub and
+38:41 everything but as long as we can see
+38:43 that that
+38:45 the what was promised is is is possible,
+38:47 then
+38:49 yeah, that's how we how we kind of make
+38:50 our decisions.
+38:52 >> Awesome.
+38:53 Here's just a more simple question from
+38:56 anonymous attendee. Is it possible to
+38:58 join the hackathon if you're 17 years
+39:01 old?
+39:05 >> Uh that one I think
+39:07 Kaylee, do you know the the
+39:09 Kaylee's on the call but
+39:10 >> hi.
+39:11 In terms of eligibility, it depends on
+39:15 the majority age of your country. So it
+39:18 depends on where you live. If that
+39:19 person can reach out and say where
+39:22 they're from, we could help with that
+39:23 further.
+39:24 >> Mhm. Thanks, Kaylee. Yeah, you can find
+39:27 the support email on the main hackathon
+39:29 site and that will go straight to the
+39:31 folks that are putting it on and you can
+39:33 just say where you're from and what your
+39:34 questions are or you can share it in the
+39:36 chat.
+39:37 Okay, great.
+39:40 Here's another one from Samarta. Can one
+39:42 Code Geist submission include two
+39:44 installation links, a Jira app and a
+39:47 companion Bitbucket app,
+39:49 Forge apps that span products cover only
+39:52 Jira and Confluence?
+39:55 >> Yeah, yeah, I think so. I'm not sure
+39:58 exactly how the form works. You might
+39:59 have to put the second link in the
+40:00 description or something,
+40:02 but yeah, we would we would consider
+40:04 that
+40:05 acceptable.
+40:06 >> Cool.
+40:08 Okay.
+40:10 Zach's asks, will the judges' test sites
+40:14 have Robo, Teamwork Graph, and the MCP
+40:16 tools turned on or do judges need to
+40:19 switch them on and should we include
+40:21 setup steps for that?
+40:25 >> Robo and Teamwork Graph, yes. MCP tools
+40:29 we will need to turn on, but that's
+40:32 it's it's a generic step that that would
+40:33 be the same for all apps. We just need
+40:35 to go into the app settings and turn
+40:36 those on. So
+40:39 yeah, maybe I I think you can just
+40:40 mention that you need to make sure that
+40:41 you do that just so the judge doesn't
+40:43 forget, but
+40:44 I don't think you need to put the
+40:45 details steps in there.
+40:47 >> Cool.
+40:48 Okay, Uh next up
+40:51 is Here's a question from JW. Uh they
+40:53 ask,
+40:54 can I submit a greatly improved project
+40:57 from last year's submissions?
+41:01 >> Yes. So we do we do um
+41:04 we do accept the app significantly sort
+41:07 of improved
+41:08 products where they are
+41:10 uh significantly different. So that
+41:12 could that would be fine.
+41:13 >> Cool. Okay.
+41:15 Um here is another question from Code
+41:18 Warrior Geek. Will judges test Code
+41:20 Geist entries on sites where Rovo is
+41:23 active? My developer site has standard
+41:25 plans but no Rovo chat. So should we
+41:28 build and demo Rovo agents and Rovo
+41:30 colon MCP on a Forge site provisioned
+41:34 demo site?
+41:37 >> Yes. [clears throat] So yeah, we will be
+41:39 using the same demo sites. So um they do
+41:42 have uh Rovo enabled.
+41:44 And so
+41:45 um yeah, that's something you can just
+41:48 assume.
+41:50 >> Cool.
+41:51 >> I would just add to that like if you're
+41:53 worried about that, just provision a
+41:55 site and then test it there just to or
+41:57 at least leverage that since you don't
+41:59 have access to those tools um to make
+42:01 sure your functionality is where you
+42:02 want it to be because
+42:04 the last thing you want to do is submit
+42:05 an app and be like, hey, I thought this
+42:06 was going to work but I didn't have a
+42:08 way to test this. Like just provision a
+42:09 Forge site and test it yourself real
+42:11 fast and make sure or leverage that to
+42:13 have access to whatever you need.
+42:16 >> Cool. Cool. Okay. Um here's another one
+42:18 from Samarta. How soon after a work item
+42:21 is created does it show up in Teamwork
+42:23 Graph queries?
+42:27 >> Um all good question. Uh
+42:30 I don't know what what the SLA is but
+42:31 it's it's it's soon.
+42:34 It's sort of a it would be number of
+42:36 uh
+42:37 seconds. So um
+42:40 yeah, it's pretty soon. Like I wouldn't
+42:42 I wouldn't put like a synchronous
+42:43 process on it to wait for it. Um but
+42:45 it's not like you need to wait 15
+42:47 minutes or something.
+42:50 >> Cool. Cool. Um one more. Uh can
+42:52 production forge web trigger URL expire
+42:56 or rotate? Judging runs to the 3rd of
+42:58 February and our pipelines post to these
+43:01 URLs.
+43:03 >> Um, no, the the
+43:06 the web trigger won't won't expire in
+43:07 that kind of timeline. No, they'll be
+43:08 persistent. That'll be fine.
+43:11 >> Okay. Probably nearing the end of the
+43:14 stack of questions that we have here.
+43:17 Here's another from Samarta. On judges
+43:20 test sites, are judges organization
+43:22 admins? We read that an app with
+43:25 teamwork graph scopes needs one to
+43:27 install. And do judges have a bitbucket
+43:30 workspace and on which plan?
+43:34 >> Um, yes, the judges will be org admins
+43:37 so they can they can turn on on or off
+43:38 anything they need.
+43:40 And it will be it's a premium bitbucket
+43:42 plan. I'm
+43:43 95% sure that we we test on. So.
+43:47 >> Okay. Here's one from Ben.
+43:50 Do judges care if the project
+43:52 description, readme, or demo script is
+43:53 written with AI help or should these be
+43:55 handwritten?
+43:58 >> No, I think AI is fine. I think
+44:00 everyone's runs using AI in in some way
+44:02 or another. I will say if it if it looks
+44:04 like AI slop, that's that's also very
+44:06 obvious. So
+44:08 you know, don't don't
+44:10 don't necessarily just upload everything
+44:13 to Claude, but you know, understand like
+44:15 lots of people English is their second
+44:16 language and and things like that. So
+44:19 it can also be super helpful for folks.
+44:20 So we're not going to to penalize
+44:22 people, but we still are judging on like
+44:24 the quality of the end output. So
+44:27 use it as
+44:29 >> Yep.
+44:29 >> you need.
+44:31 >> Thanks, Adam. Yeah, can cosign. We we
+44:33 can definitely tell.
+44:35 But yeah, it's a great tool.
+44:37 Okay, I'm going to make this one the
+44:39 last one then. Anonymous attendee asks,
+44:42 do we need to use Forge or Robo to build
+44:44 an app or can we use anything to build
+44:47 an app integrated with Jira and
+44:48 Atlassian within those three categories?
+44:52 >> Yeah, totally. Any anything that
+44:55 that integrates with Jira or Confluence
+44:56 or one of our products and then is built
+44:58 on Forge is is acceptable. Doesn't even
+45:00 necessarily need to
+45:02 to use AI or integrate with with Robo or
+45:04 anything in particular.
+45:06 But, you know, there's just
+45:08 some of the things we're we're sort of
+45:09 really interested in at the moment. So,
+45:11 yeah, we'd encourage you to to think
+45:12 about it, but there's certainly no no
+45:15 rules around it.
+45:16 >> Awesome.
+45:17 Thank you so much, Adam. Um all right,
+45:19 that is all the time we have for
+45:21 questions. So, I want to thank Adam and
+45:23 Danny and make sure you uh thank them
+45:25 too with your reactions uh for answering
+45:27 all these great questions and sharing
+45:29 these these fantastic demos with us. And
+45:31 thanks everyone and good luck building
+45:33 and and with your uh submissions. Um and
+45:36 we'll be signing off.
+45:38 >> Cool. Thanks Joe. Thanks team.
+45:40 >> Yep. Thanks everybody.
+45:42 >> Thanks y'all. Bye.

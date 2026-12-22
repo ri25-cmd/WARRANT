@@ -1,0 +1,317 @@
+﻿modules:
+  jira:issuePanel:
+    - key: warrant-issue-panel
+      resource: ui
+      resolver:
+        function: resolver
+      title: WARRANT
+      icon: resource:ui;icon.svg
+  jira:projectPage:
+    - key: warrant-project-page
+      resource: ui
+      resolver:
+        function: resolver
+      title: WARRANT · Sign-off tracker
+      icon: resource:ui;icon.svg
+      layout: basic
+  jira:workflowValidator:
+    - key: warrant-gate
+      name: WARRANT sign-off is valid
+      description: >-
+        Blocks this transition while the work item's WARRANT sign-off is stale,
+        blocked by an upstream decision, voided and awaiting re-approval, or not
+        yet signed off. Work items without a warrant pass.
+      function: onGate
+      projectTypes: [ 'company-managed', 'team-managed' ]
+  jira:entityProperty:
+    - key: warrant-state-index
+      entityType: issue
+      propertyKey: warrant
+      values:
+        - path: state
+          type: string
+          searchAlias: warrantState
+        - path: needsReapproval
+          type: string
+          searchAlias: warrantNeedsReapproval
+        - path: evaluatedAt
+          type: date
+          searchAlias: warrantCheckedAt
+  trigger:
+    - key: warrant-issue-events
+      function: onIssueEvent
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+        - avi:jira:deleted:issue
+      filter:
+        ignoreSelf: true
+    - key: warrant-confluence-events
+      function: onConfluenceEvent
+      events:
+        - avi:confluence:updated:page
+    - key: warrant-installed
+      function: onInstalled
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+  scheduledTrigger:
+    - key: warrant-sweep
+      function: onSchedule
+      interval: fiveMinute
+  consumer:
+    - key: warrant-eval-consumer
+      queue: warrant-eval
+      function: onEvalJob
+    - key: warrant-migrate-consumer
+      queue: warrant-migrate
+      function: onMigrate
+  sql:
+    - key: main
+      engine: mysql
+  rovo:agent:
+    - key: warrant-officer
+      name: Warrant Officer
+      description: Explains which engineering sign-offs are still valid, why one went
+        stale, and what a change would break.
+      prompt: resource:prompts;agent-prompt.txt
+      conversationStarters:
+        - Which sign-offs in this project are no longer valid, and why?
+        - What would break if this issue's due date slipped two weeks?
+        - Explain the warrant on this issue.
+      actions:
+        - warrant-list-decisions
+        - warrant-explain-decision
+        - warrant-impact-of-issue
+        - warrant-what-if
+        - warrant-check-before-act
+        - warrant-add-check
+  action:
+    - key: warrant-add-check
+      name: Add a check to a sign-off
+      function: actionAddCheck
+      actionVerb: CREATE
+      description: >-
+        Turns a plain-language rule into a WARRANT check on a decision issue, e.g.
+        "block this if any critical bug is open". Clears existing sign-offs; only
+        a person can sign off.
+      inputs:
+        issueKey:
+          title: Decision issue key
+          type: string
+          required: true
+          description: The issue that carries the decision, for example KLR-17.
+        checkType:
+          title: Check type
+          type: string
+          required: true
+          description: >-
+            date-gap, search-count, must-be, must-not-change, relies-on or expiry.
+        name:
+          title: Name
+          type: string
+          required: false
+          description: Short plain-language name for the check.
+        targetIssueKey:
+          title: Issue the check reads
+          type: string
+          required: false
+          description: >-
+            must-be and must-not-change: the issue to read. date-gap: the earlier
+            issue. relies-on: the other tracked decision.
+        laterIssueKey:
+          title: Later issue
+          type: string
+          required: false
+          description: date-gap only. The issue whose date must come later.
+        field:
+          title: Field
+          type: string
+          required: false
+          description: Field id such as duedate, status, priority or description. date-gap defaults to duedate.
+        days:
+          title: Days
+          type: integer
+          required: false
+          description: date-gap minimum gap, must-not-change allowed change (plus/minus), or expiry days.
+        jql:
+          title: JQL search
+          type: string
+          required: false
+          description: search-count only. For example project = KLR AND priority = Highest AND statusCategory != Done
+        rule:
+          title: Rule
+          type: string
+          required: false
+          description: One of = != < <= > >= (default =). For relies-on, use strict to stop on any change.
+        value:
+          title: Value
+          type: string
+          required: false
+          description: Value or count to compare with ("any done" = any finished status). expiry may use a date YYYY-MM-DD.
+    - key: warrant-list-decisions
+      name: List warranted decisions
+      function: actionListDecisions
+      actionVerb: GET
+      description: >-
+        Lists every decision with a WARRANT sign-off in a Jira project, with its
+        live state (WARRANTED, DRIFTED, STALE, BLOCKED, PENDING) and any failing
+        conditions.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example KST.
+        state:
+          title: State filter
+          type: string
+          required: false
+          description: Optional. One of WARRANTED, DRIFTED, STALE, BLOCKED, PENDING.
+    - key: warrant-explain-decision
+      name: Explain a decision's warrant
+      function: actionExplainDecision
+      actionVerb: GET
+      description: >-
+        Explains a decision's warrant: each condition, its value at sign-off
+        versus now, which sign-offs are still valid, what it depends on and what
+        depends on it.
+      inputs:
+        issueKey:
+          title: Decision issue key
+          type: string
+          required: true
+          description: The Jira issue key that carries the decision, for example KST-12.
+    - key: warrant-impact-of-issue
+      name: Decisions relying on an issue
+      function: actionImpactOfIssue
+      actionVerb: GET
+      description: >-
+        Finds every decision whose sign-off relies on evidence from the given
+        Jira issue, and the status of each relying condition.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Any Jira issue key, for example a supplier commitment or test
+            campaign.
+    - key: warrant-what-if
+      name: Simulate a change (what-if)
+      function: actionWhatIf
+      actionVerb: GET
+      description: >-
+        Read-only simulation. Predicts which sign-offs would be invalidated or
+        blocked if a field on an issue changed, for example a due date slipping
+        by N days. Changes nothing.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The issue whose field would change.
+        field:
+          title: Field id
+          type: string
+          required: false
+          description: Field id, default duedate.
+        shiftDays:
+          title: Shift in days
+          type: number
+          required: false
+          description: For date fields, days to move the date (positive means later).
+        newValue:
+          title: New value
+          type: string
+          required: false
+          description: For non-date fields, the hypothetical new value.
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Optional project key whose decisions to simulate.
+    - key: warrant-check-before-act
+      name: Check a sign-off before acting
+      function: actionCheckBeforeAct
+      actionVerb: GET
+      description: >-
+        Call this before changing or progressing a Jira work item. Returns
+        safeToProceed=false with reasons when the item's sign-off is stale,
+        blocked, voided or unsigned, and lists sign-offs that rely on the item.
+        Only a human can re-approve.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key you intend to act on.
+  rovo:mcp:
+    - key: warrant-mcp
+      name: WARRANT
+      tools:
+        - warrant-list-decisions
+        - warrant-explain-decision
+        - warrant-impact-of-issue
+        - warrant-what-if
+        - warrant-check-before-act
+        - warrant-add-check
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: onIssueEvent
+      handler: index.onIssueEvent
+    - key: actionAddCheck
+      handler: index.actionAddCheck
+    - key: onConfluenceEvent
+      handler: index.onConfluenceEvent
+    - key: onEvalJob
+      handler: index.onEvalJob
+      timeoutSeconds: 900
+    - key: onSchedule
+      handler: index.onSchedule
+      timeoutSeconds: 900
+    - key: onInstalled
+      handler: index.onInstalled
+    - key: onMigrate
+      handler: index.onMigrate
+      timeoutSeconds: 900
+    - key: actionListDecisions
+      handler: index.actionListDecisions
+    - key: actionExplainDecision
+      handler: index.actionExplainDecision
+    - key: actionImpactOfIssue
+      handler: index.actionImpactOfIssue
+    - key: actionWhatIf
+      handler: index.actionWhatIf
+    - key: actionCheckBeforeAct
+      handler: index.actionCheckBeforeAct
+    - key: onGate
+      handler: index.onGate
+resources:
+  - key: ui
+    path: static/ui/build
+  - key: prompts
+    path: prompts
+app:
+  id: ari:cloud:ecosystem::app/6649d0d9-bcb9-4884-bb24-2e06357a95d8
+  runtime:
+    name: nodejs24.x
+  rovo:
+    tag: warrant
+    description: Conditional engineering sign-offs that re-check themselves against
+      live Jira data.
+    keywords:
+      - signoff
+      - approvals
+      - whatif
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+    - read:page:confluence
+    - read:confluence-content.summary
+  content:
+    styles:
+      - unsafe-inline

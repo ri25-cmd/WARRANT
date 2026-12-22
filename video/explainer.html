@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>WARRANT explainer</title>
+<style>
+  :root{--bg:#f7f5f0;--card:#fff;--line:#e3ded3;--ink:#1f2a44;--mute:#6b7280;--ok:#4d8c69;--warn:#c8962e;--bad:#c0583f;--hold:#a39d92;--pend:#5a83bd;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"Segoe UI",system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+  .abs{position:absolute}
+  .scene{position:absolute;inset:0;opacity:0}
+  .serif{font-family:var(--serif)}
+  .eyebrow{font:600 18px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+  .card{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 rgba(31,42,68,.04),0 18px 40px -24px rgba(31,42,68,.25);padding:26px 30px}
+  .card .k{font:600 15px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+  .card .t{font:500 28px/1.25 var(--serif);margin-top:8px}
+  .card .v{font:600 30px var(--sans);margin-top:14px}
+  .pill{display:inline-flex;align-items:center;gap:10px;font:600 24px var(--sans)}
+  .dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+  .cap{position:absolute;left:0;right:0;bottom:70px;text-align:center;font:400 34px/1.35 var(--serif);color:var(--ink)}
+  .cap em{font-style:italic;color:var(--bad)}
+  svg{position:absolute;inset:0;width:1920px;height:1080px}
+  .rule{height:1px;background:var(--line)}
+  .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font:500 22px var(--sans);background:#fff}
+</style></head><body>
+
+<!-- S1: Approved -->
+<div class="scene" id="s1">
+  <div class="abs serif" id="s1a" style="left:0;right:0;top:390px;text-align:center;font-size:150px;font-weight:500;letter-spacing:-.01em">Approved.</div>
+  <div class="abs" id="s1line" style="left:760px;top:618px;width:400px;height:2px;background:var(--ink);transform-origin:left"></div>
+  <div class="abs serif" id="s1b" style="left:0;right:0;top:640px;text-align:center;font-size:40px;color:var(--mute)">Every engineering program runs on sign-offs.</div>
+  <div class="abs serif" id="s1c" style="left:0;right:0;top:700px;text-align:center;font-size:40px;color:var(--ink)">But the facts underneath them keep moving.</div>
+</div>
+
+<!-- S2/S3: a sign-off rests on facts -->
+<div class="scene" id="s2">
+  <div class="abs eyebrow" id="s2h" style="left:0;right:0;top:70px;text-align:center">A sign-off rests on facts</div>
+  <svg><g id="s2lines" fill="none" stroke-width="3">
+    <path id="l1" d="M600 300 L 650 300 L 700 470"/>
+    <path id="l2" d="M600 765 L 645 765 L 700 600"/>
+    <path id="l3" d="M1320 300 L 1270 300 L 1220 470"/>
+    <path id="l4" d="M1320 765 L 1275 765 L 1220 600"/>
+  </g></svg>
+  <div class="card" id="f1" style="left:150px;top:200px;width:450px">
+    <div class="k">Jira · KLR-10</div><div class="t">Supplier delivery, HD-20 Rev C drive</div><div class="v" id="f1v">Due 12 Mar 2027</div></div>
+  <div class="card" id="f2" style="left:150px;top:680px;width:450px">
+    <div class="k">Confluence · Spec page</div><div class="t">J3 Actuator Qualification Spec</div>
+    <div class="v"><span id="f2old">500</span><span id="f2new" style="color:var(--bad);margin-left:14px">300</span> thermal cycles</div></div>
+  <div class="card" id="f3" style="left:1320px;top:200px;width:450px">
+    <div class="k">JQL search</div><div class="t">Open NCRs on the J3 actuator</div><div class="v">0 found</div></div>
+  <div class="card" id="f4" style="left:1320px;top:680px;width:450px">
+    <div class="k">Decision · KLR-15</div><div class="t">ECO-042 · Adopt Rev C drive</div>
+    <div class="v pill"><span class="dot" style="background:var(--ok)"></span>Valid</div></div>
+  <div class="card" id="dc" style="left:700px;top:405px;width:520px;padding:30px 34px;border-width:2px">
+    <div class="k">Decision · KLR-17</div>
+    <div class="t" style="font-size:36px">Release flight purchase order</div>
+    <div style="margin-top:18px;position:relative;height:34px">
+      <span class="pill abs" id="dcok" style="left:0;top:0"><span class="dot" style="background:var(--ok)"></span>Valid</span>
+      <span class="pill abs" id="dcbad" style="left:0;top:0;color:var(--bad)"><span class="dot" style="background:var(--bad)"></span>Needs review</span>
+    </div>
+    <div id="dcsig" style="margin-top:12px;font:400 20px var(--sans);color:var(--mute)">Signed off · facts recorded at signing</div>
+  </div>
+  <div class="card" id="cmt" style="left:690px;top:720px;width:540px;padding:20px 26px;border-left:4px solid var(--bad)">
+    <div style="font:700 20px var(--sans)">⛔ WARRANT · This sign-off needs review</div>
+    <div style="font:400 20px/1.45 var(--sans);margin-top:8px;color:#374151"><b style="color:var(--pend)">@signer</b> — Text edited, changed: “shall survive <b>300</b> thermal cycles between −40 °C and +85 °C…”</div>
+  </div>
+  <div class="cap" id="cap2a">Each sign-off is recorded together with the facts it relied on.</div>
+  <div class="cap" id="cap2b">Then someone quietly edits the spec. <em>No ticket. No meeting.</em></div>
+  <div class="cap" id="cap2c">WARRANT notices, names the sentence that changed, and tells the signer.</div>
+</div>
+
+<!-- S4: cascade -->
+<div class="scene" id="s4">
+  <div class="abs eyebrow" style="left:0;right:0;top:70px;text-align:center">One change, followed through the whole program</div>
+  <div class="abs" id="agent" style="left:110px;top:200px;background:var(--ink);color:#fff;border-radius:12px;padding:16px 22px;font:500 22px var(--sans)">🤖 AI agent: “Update the supplier delivery to the new date.”</div>
+  <svg><g fill="none" stroke-width="3">
+    <path id="c0" d="M520 540 L 700 540"/>
+    <path id="c1" d="M1080 540 C 1180 540, 1180 300, 1280 300"/>
+    <path id="c2" d="M1080 540 L 1280 540"/>
+    <path id="c3" d="M1080 540 C 1180 540, 1180 780, 1280 780"/>
+  </g></svg>
+  <div class="card" id="n0" style="left:110px;top:470px;width:410px;padding:22px 26px"><div class="k">Fact · KLR-10</div><div class="t" style="font-size:26px">Supplier delivery</div>
+    <div class="v" style="font-size:26px"><span id="n0a">12 Mar</span><span id="n0b" style="color:var(--bad);margin-left:12px">1 Apr</span></div></div>
+  <div class="card" id="n1" style="left:700px;top:465px;width:380px;padding:22px 26px"><div class="k">KLR-15</div><div class="t" style="font-size:26px">ECO-042 · Adopt Rev C drive</div><div class="pill" style="margin-top:12px;font-size:22px" id="n1s"></div></div>
+  <div class="card" id="n2" style="left:1280px;top:230px;width:420px;padding:22px 26px"><div class="k">KLR-16</div><div class="t" style="font-size:26px">Proceed to qualification</div><div class="pill" style="margin-top:12px;font-size:22px" id="n2s"></div></div>
+  <div class="card" id="n3" style="left:1280px;top:470px;width:420px;padding:22px 26px"><div class="k">KLR-17 · strict</div><div class="t" style="font-size:26px">Release flight purchase order</div><div class="pill" style="margin-top:12px;font-size:22px" id="n3s"></div></div>
+  <div class="card" id="n4" style="left:1280px;top:710px;width:420px;padding:22px 26px"><div class="k">KLR-18</div><div class="t" style="font-size:26px">Present at design review</div><div class="pill" style="margin-top:12px;font-size:22px" id="n4s"></div></div>
+  <div class="cap" id="cap4a">An agent moves a date, exactly as asked. Nobody touched the engineering change…</div>
+  <div class="cap" id="cap4b">…but its buffer is gone. WARRANT flags it, and puts everything that relied on it <em>on hold</em>.</div>
+</div>
+
+<!-- S5: cost -->
+<div class="scene" id="s5">
+  <div class="abs serif" id="s5n" style="left:0;right:0;top:300px;text-align:center;font-size:220px;font-weight:500;letter-spacing:-.02em">21–78×</div>
+  <div class="abs serif" style="left:0;right:0;top:580px;text-align:center;font-size:44px">the cost of fixing an error found at integration and test,</div>
+  <div class="abs serif" style="left:0;right:0;top:640px;text-align:center;font-size:44px">compared with catching it when it was decided.</div>
+  <div class="abs" style="left:0;right:0;top:740px;text-align:center;font:400 22px var(--sans);color:var(--mute)">NASA, “Error Cost Escalation Through the Project Life Cycle”</div>
+</div>
+
+<!-- S6: how it works -->
+<div class="scene" id="s6">
+  <div class="abs eyebrow" style="left:0;right:0;top:70px;text-align:center">How it works</div>
+  <svg><g fill="none" stroke="var(--line)" stroke-width="3" id="pl">
+    <path id="p1" d="M560 330 C 660 330, 660 540, 760 540"/>
+    <path id="p2" d="M560 540 L 760 540"/>
+    <path id="p3" d="M560 750 C 660 750, 660 540, 760 540"/>
+    <path id="q1" d="M1160 540 C 1260 540, 1260 270, 1360 270"/>
+    <path id="q2" d="M1160 540 C 1260 540, 1260 450, 1360 450"/>
+    <path id="q3" d="M1160 540 C 1260 540, 1260 630, 1360 630"/>
+    <path id="q4" d="M1160 540 C 1260 540, 1260 810, 1360 810"/>
+  </g><g id="dots"></g></svg>
+  <div class="abs eyebrow" style="left:160px;top:190px">Something changes</div>
+  <div class="card" id="i1" style="left:160px;top:280px;width:400px;padding:20px 24px"><div class="t" style="margin:0;font-size:26px">A Jira field or date</div></div>
+  <div class="card" id="i2" style="left:160px;top:490px;width:400px;padding:20px 24px"><div class="t" style="margin:0;font-size:26px">A Confluence spec page</div></div>
+  <div class="card" id="i3" style="left:160px;top:700px;width:400px;padding:20px 24px"><div class="t" style="margin:0;font-size:26px">Re-check every 5 minutes</div></div>
+  <div class="card" id="eng" style="left:760px;top:330px;width:400px;padding:28px 30px;border:2px solid var(--ink)">
+    <div class="k">Deterministic engine</div>
+    <div class="t" style="font-size:32px">Is every condition still true?</div>
+    <div style="margin-top:16px;font:400 20px/1.7 var(--sans);color:#374151">Date gap · JQL count · Must be<br>Must not change · Relies on · Expires</div>
+  </div>
+  <div class="abs eyebrow" style="left:1360px;top:150px">Written back into Jira</div>
+  <div class="card" id="o1" style="left:1360px;top:230px;width:420px;padding:16px 22px"><div class="t" style="margin:0;font-size:24px">Comment that @mentions the signer</div></div>
+  <div class="card" id="o2" style="left:1360px;top:410px;width:420px;padding:16px 22px"><div class="t" style="margin:0;font-size:24px">Labels and JQL: <span style="font-family:Consolas,monospace;font-size:20px">warrantState = STALE</span></div></div>
+  <div class="card" id="o3" style="left:1360px;top:590px;width:420px;padding:16px 22px"><div class="t" style="margin:0;font-size:24px">A gate in the Jira workflow</div></div>
+  <div class="card" id="o4" style="left:1360px;top:770px;width:420px;padding:16px 22px"><div class="t" style="margin:0;font-size:24px">Rovo agent and MCP tools</div></div>
+  <div class="cap" id="cap6">AI explains and explores. <em style="color:var(--ink)">The engine decides what is valid.</em></div>
+</div>
+
+<!-- S7: gate + human in the loop -->
+<div class="scene" id="s7">
+  <div class="abs eyebrow" style="left:0;right:0;top:70px;text-align:center">The gate sits in the workflow you already use</div>
+  <div class="card" style="left:460px;top:190px;width:1000px;padding:34px 40px">
+    <div class="k">KLR-17</div>
+    <div class="t" style="font-size:40px">Release flight purchase order</div>
+    <div style="margin-top:26px;display:flex;gap:16px;align-items:center">
+      <span class="chip" id="st1" style="background:#eef1f6">To Do ▾</span>
+      <span id="arrow" style="font:400 30px var(--sans);color:var(--mute)">→</span>
+      <span class="chip" id="st2">Done</span>
+      <span class="abs" id="cursor" style="font-size:40px">➚</span>
+    </div>
+    <div id="err" style="margin-top:28px;border:1px solid #efc9bf;background:#fbefeb;border-radius:12px;padding:20px 24px;font:400 23px/1.5 var(--sans);color:#5b2a1f">
+      <b>WARRANT: KLR-17 can’t move on yet.</b> Needs review: Actuator spec unchanged since sign-off. Text edited, changed: “shall survive 300 thermal cycles…”. An approver must sign off in the WARRANT panel.
+    </div>
+    <div id="resign" style="margin-top:26px;display:flex;align-items:center;gap:22px">
+      <span id="btn" style="background:var(--ink);color:#fff;border-radius:10px;padding:14px 22px;font:600 22px var(--sans)">Sign off again with today’s facts</span>
+      <span class="pill" id="back" style="font-size:24px"><span class="dot" style="background:var(--ok)"></span>Valid again, with today’s facts recorded</span>
+    </div>
+  </div>
+  <div class="cap" id="cap7a">Try to release the purchase order anyway. <em>Jira itself refuses</em>, and says why.</div>
+  <div class="cap" id="cap7b">Fixing the facts never restores a sign-off by itself. A person reviews, and signs again.</div>
+</div>
+
+<!-- S8: close -->
+<div class="scene" id="s8">
+  <svg viewBox="0 0 1920 1080"><g id="mark" transform="translate(960 370)">
+    <path d="M0 -70 L 58 -48 L 58 6 C 58 44, 30 68, 0 82 C -30 68, -58 44, -58 6 L -58 -48 Z" fill="var(--ink)"/>
+    <path id="tick" d="M-24 6 L -6 24 L 28 -14" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></svg>
+  <div class="abs serif" style="left:0;right:0;top:500px;text-align:center;font-size:110px;letter-spacing:.06em">WARRANT</div>
+  <div class="abs serif" id="tag" style="left:0;right:0;top:650px;text-align:center;font-size:44px;font-style:italic">Sign-offs that know when they’ve expired.</div>
+  <div class="abs" id="foot" style="left:0;right:0;top:760px;text-align:center;font:500 22px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Jira · Confluence · Rovo · MCP · Runs on Atlassian</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=x=>Math.max(0,Math.min(1,x));
+const ease=x=>{x=C(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const ramp=(t,a,d=.7)=>ease((t-a)/d);
+const win=(t,a,b,f=.7)=>(t<a||t>b)?0:Math.min(ease((t-a)/f),ease((b-t)/f));
+function S(id,o,x=0,y=0,s=1){const e=$(id);e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) scale(${s})`;}
+function draw(id,p,color){const e=$(id);const L=e.getTotalLength();e.style.strokeDasharray=L;e.style.strokeDashoffset=L*(1-C(p));if(color)e.style.stroke=color;}
+const OK='#4d8c69',BAD='#c0583f',HOLD='#a39d92',INK='#1f2a44',LINE='#cfc8b8';
+function pill(id,state){const m={ok:['Valid',OK],bad:['Needs review',BAD],hold:['On hold',HOLD]}[state];$(id).innerHTML=`<span class="dot" style="background:${m[1]}"></span>${m[0]}`;$(id).style.color=state==='ok'?INK:m[1];}
+// timeline (seconds)
+const T={s1:[0,8.5],s2:[8,33],s4:[32.5,50],s5:[49.5,58],s6:[57.5,76],s7:[75.5,93],s8:[92.5,101]};
+const DURATION=101;
+function render(t){
+  for(const k in T){S(k,win(t,T[k][0],T[k][1],.8));}
+  // S1
+  S('s1a',ramp(t,.3,1.2),0,(1-ramp(t,.3,1.2))*20);
+  $('s1line').style.transform=`scaleX(${ramp(t,1.6,1.2)})`;
+  S('s1b',ramp(t,2.8),0,(1-ramp(t,2.8))*12);
+  S('s1c',ramp(t,4.6),0,(1-ramp(t,4.6))*12);
+  // S2/S3
+  const a=8;
+  S('s2h',ramp(t,a+.3));
+  S('dc',ramp(t,a+.6),0,(1-ramp(t,a+.6))*16);
+  ['f1','f3','f4','f2'].forEach((f,i)=>S(f,ramp(t,a+1.6+i*.5),0,(1-ramp(t,a+1.6+i*.5))*16));
+  const spec=a+11.5, flag=a+14.5;
+  ['l1','l3','l4'].forEach((l,i)=>draw(l,ramp(t,a+2.2+i*.5,1),OK));
+  draw('l2',ramp(t,a+3.7,1),t>spec+.4?BAD:OK);
+  $('l2').style.strokeDasharray=t>spec+.4?'10 10':$('l2').style.strokeDasharray;
+  const strike=ramp(t,spec,.5);
+  $('f2old').style.textDecoration=strike>.5?'line-through':'none';$('f2old').style.color=strike>.5?'#9ca3af':INK;
+  S('f2new',ramp(t,spec+.4,.5),0,(1-ramp(t,spec+.4,.5))*-10);
+  $('f2').style.borderColor=t>spec+.4?'#efc9bf':'';
+  const bad=ramp(t,flag,.5);
+  S('dcok',1-bad);S('dcbad',bad);
+  $('dc').style.borderColor=bad>.5?BAD:'';
+  const pulse=t>flag&&t<flag+2?Math.sin((t-flag)*Math.PI*2)*.015:0;
+  $('dc').style.transform=`scale(${1+pulse})`;
+  S('cmt',ramp(t,flag+1.4),0,(1-ramp(t,flag+1.4))*20);
+  S('dcsig',1);
+  S('cap2a',win(t,a+2,spec-.3,.6));S('cap2b',win(t,spec,flag-.2,.6));S('cap2c',win(t,flag+.2,T.s2[1],.6));
+  // S4
+  const b=32.5;
+  S('agent',ramp(t,b+3.2),0,(1-ramp(t,b+3.2))*-14);
+  ['n0','n1','n2','n3','n4'].forEach((n,i)=>S(n,ramp(t,b+.6+i*.35),0,(1-ramp(t,b+.6+i*.35))*16));
+  const slip=b+5.2, hit=b+7.4;
+  draw('c0',ramp(t,b+1.2,.8),t>hit?BAD:OK);
+  ['c1','c2','c3'].forEach((c,i)=>draw(c,ramp(t,b+1.6+i*.3,.8),t>hit+1.4+i*.6?HOLD:OK));
+  $('n0a').style.textDecoration=t>slip?'line-through':'none';$('n0a').style.color=t>slip?'#9ca3af':INK;
+  S('n0b',ramp(t,slip+.2,.5));
+  pill('n1s',t>hit?'bad':'ok');$('n1').style.borderColor=t>hit?BAD:'';
+  ['n2s','n3s','n4s'].forEach((n,i)=>pill(n,t>hit+1.4+i*.6?'hold':'ok'));
+  S('cap4a',win(t,b+3.4,hit-.2,.6));S('cap4b',win(t,hit,T.s4[1],.6));
+  // S5
+  const c=49.5;S('s5n',ramp(t,c+.4,1),0,0,.94+.06*ramp(t,c+.4,1.4));
+  // S6
+  const d=57.5;
+  ['i1','i2','i3'].forEach((n,i)=>S(n,ramp(t,d+.6+i*.3),(1-ramp(t,d+.6+i*.3))*-20));
+  S('eng',ramp(t,d+1.8),0,0,.96+.04*ramp(t,d+1.8));
+  ['o1','o2','o3','o4'].forEach((n,i)=>S(n,ramp(t,d+5+i*.5),(1-ramp(t,d+5+i*.5))*20));
+  ['p1','p2','p3'].forEach((p,i)=>draw(p,ramp(t,d+2.4+i*.2,.8),LINE));
+  ['q1','q2','q3','q4'].forEach((p,i)=>draw(p,ramp(t,d+4.6+i*.5,.8),LINE));
+  // moving dots
+  let html='';
+  if(t>d+3.5&&t<T.s6[1]){
+    const paths=['p1','p2','p3','q1','q2','q3','q4'];
+    paths.forEach((p,i)=>{if(i>=3&&t<d+6.5)return;const e=$(p);const L=e.getTotalLength();
+      for(let k=0;k<2;k++){const ph=((t*0.45+i*.17+k*.5)%1);const pt=e.getPointAtLength(L*ph);
+        html+=`<circle cx="${pt.x}" cy="${pt.y}" r="7" fill="${i<3?'#5a83bd':'#1f2a44'}" opacity="${Math.sin(ph*Math.PI)}"/>`;}});
+  }
+  $('dots').innerHTML=html;
+  S('cap6',ramp(t,d+9));
+  // S7
+  const e=75.5;
+  const cx=t<e+2?600:600+ramp(t,e+2,1.2)*120, cy=t<e+2?60:60;
+  S('cursor',ramp(t,e+1)*(t<e+6?1:0),cx-140,cy-40);
+  $('st2').style.background=t>e+3.4&&t<e+3.9?'#dfe5ef':'#fff';
+  S('err',ramp(t,e+3.8,.5),0,(1-ramp(t,e+3.8,.5))*10);
+  S('resign',ramp(t,e+9.5));
+  $('btn').style.transform=t>e+11&&t<e+11.4?'scale(.96)':'scale(1)';
+  S('back',ramp(t,e+11.6,.5));
+  if(t>e+11.6){$('err').style.opacity=1-ramp(t,e+11.6,.5)*0.65;}
+  S('cap7a',win(t,e+3.8,e+9.3,.6));S('cap7b',win(t,e+9.6,T.s7[1],.6));
+  // S8
+  const f=92.5;
+  $('mark').setAttribute('transform',`translate(960 ${370+(1-ramp(t,f+.3,1))*20}) scale(${.9+.1*ramp(t,f+.3,1)})`);
+  const tk=$('tick');const L=tk.getTotalLength();tk.style.strokeDasharray=L;tk.style.strokeDashoffset=L*(1-ramp(t,f+1,.8));
+  S('tag',ramp(t,f+1.8));S('foot',ramp(t,f+2.8));
+}
+window.render=render;window.DURATION=DURATION;
+const q=new URLSearchParams(location.search);
+if(q.has('t'))render(+q.get('t'));else{const t0=performance.now();(function loop(){render(((performance.now()-t0)/1000)%DURATION);requestAnimationFrame(loop)})();}
+</script>
+</body></html>

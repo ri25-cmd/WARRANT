@@ -1,0 +1,12 @@
+node_modules/
+**/node_modules/
+static/ui/build/
+.env
+*.log
+.forge*
+video/live/
+video/build/
+video/node_modules/
+desktop.ini
+*.wav
+__pycache__/
